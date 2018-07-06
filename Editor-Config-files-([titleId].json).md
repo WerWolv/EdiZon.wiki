@@ -52,7 +52,7 @@ The content of the file is written in the JSON standard. A typical example looks
 ***
 ### Tag List
 
-- `saveFilePaths`: The folder paths in which the save files are located. Multiple locations may be set. For example if there are saves inside `save:/1/` and inside `save:/2/`, write `"saveFilePaths" : [ "/1/", "/2/" ]`. Use '/' to target the root dir. 
+- `saveFilePaths`: The folder paths in which the save files are located. Multiple locations may be set. For example if there are saves inside `save:/1/` and inside `save:/2/`, write `[ "/1/", "/2/" ]`. Use '/' to target the root dir. 
 - `files`: Specifies which files should get displayed in the list. This value consist of a RegEx, which targets all valid names for the save files.
 - `filetype`: Specifies which Editor-Script file gets used to do the parsing. If `bin.lua` should get used, enter `bin`.
 - `items`: Inside this array, every new element will become a new widget inside the editor.
