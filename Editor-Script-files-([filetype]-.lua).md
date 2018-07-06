@@ -8,7 +8,7 @@ Editor-Script files are used to parse and edit save files and returning these va
 
 The content of the file is written in the [Lua](https://www.lua.org/home.html) scripting language. A typical example looks as follows:
 
-```
+```lua
 -- bin --
 
 saveFileBuffer = edizon.getSaveFileBuffer()
