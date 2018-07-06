@@ -57,13 +57,13 @@ The content of the file is written in the JSON standard. A typical example looks
 - `filetype`: Specifies which Editor-Script file gets used to do the parsing. If `bin.lua` should get used, enter `bin`.
 - `items`: Inside this array, every new element will become a new widget inside the editor.
   - `name`: The name of the widget. This is the text which will be displayed next to the value on the widget.
-  - `intArgs`: Integer arguments that get sent 1:1 to the Editor-Script when executed. They depend on the Editor-Script implementation. Check out the Editor-Script file Wiki page for more informations.
-  - `strArgs`: String arguments that get sent 1:1 to the Editor-Script when executed. They depend on the Editor-Script implementation. Check out the Editor-Script file Wiki page for more informations.
+  - `intArgs`: Integer arguments that get sent 1:1 to the Editor-Script when executed. They depend on the Editor-Script implementation. Check out the Editor-Script file Wiki page for more information.
+  - `strArgs`: String arguments that get sent 1:1 to the Editor-Script when executed. They depend on the Editor-Script implementation. Check out the Editor-Script file Wiki page for more information.
   - `widget`: These are the widget settings.
     - `type`: Configures the type of widget that gets used. Currently there are `int`, `bool` and `list` which generate a numeric up-down scroller, a switch and a list selection. 
-    - `minValue`: Spessific for integer types. This is the minimum value the allowed to be set before it wraps around.
-    - `maxValue`: Spessific for integer types. This is the maximum value the allowed to be set before it wraps around.
-    - `onValue`: Spessific for boolean types. This is the value that will be set if the switch is set to ON. This may be an int or a string.
-    - `offValue`: Spessific for boolean types. This is the value that will be set if the switch is set to OFF. This may be an int or a string.
-    - `listItemNames`: Spessific for list types. List of names that get shown in the editor drop down list.
-    - `listItemValues`: Spessific for list types. List of values that get written to the save file when a value inside the drop down list is selected. In the above example, if `List Entry 1` gets selected, 123 will be written. These values may be ints or strings. Only one data type can be used at once.
+    - `minValue`: Specific for integer types. This is the minimum value the allowed to be set before it wraps around.
+    - `maxValue`: Specific for integer types. This is the maximum value the allowed to be set before it wraps around.
+    - `onValue`: Specific for boolean types. This is the value that will be set if the switch is set to ON. This may be an int or a string.
+    - `offValue`: Specific for boolean types. This is the value that will be set if the switch is set to OFF. This may be an int or a string.
+    - `listItemNames`: Specific for list types. List of names that get shown in the editor drop down list.
+    - `listItemValues`: Specific for list types. List of values that get written to the save file when a value inside the drop down list is selected. In the above example, if `List Entry 1` gets selected, 123 will be written. These values may be ints or strings. Only one data type can be used at once.
