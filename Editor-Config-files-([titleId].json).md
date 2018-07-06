@@ -9,7 +9,7 @@ Editor-Config files are used to specify what Widgets EdiZon should display, whic
 
 The content of the file is written in the JSON standard. A typical example looks as follows:
 
-```
+```json
 {
 	"saveFilePaths" : [ "/" ],
 	"files" : "filename\\.sav",
