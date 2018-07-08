@@ -1,10 +1,11 @@
 This is the documentation for all available Editor Scripts. Please note, not all of them are developed by the EdiZon developers (@WerWolv98 and &thomasnet-mc). If you want your own Editor Script do be added to the documentation, please create an issue on the main repository with a link to your documentation and your Editor Script.
 
 ## Currently supported save file types
-* [Binary](#Binary) by @WerWolv98
-* [Json](#Json) by @WerWolv98
+* [Binary](#binary) by @WerWolv98
+* [Json](#json) by @WerWolv98
 
-## Binary
+<a id="binary"></a>
+# Binary
 
 Used for parsing binary files with no specific format by using addresses.
 
@@ -35,7 +36,8 @@ An indirect address is basically an address to an address to a value. For follow
 
 ![Indirect address](https://i.imgur.com/P99tlgH.png)
 
-## Json
+<a id="json"></a>
+# Json
 
 Used for parsing binary files with no specific format by using addresses.
 
