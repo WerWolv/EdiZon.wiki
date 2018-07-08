@@ -13,11 +13,11 @@ The content of the file is written in the JSON standard. A typical example looks
 {
 	"saveFilePaths" : [ "/" ],
 	"files" : "filename\\.sav",
-        "category" : "Category 1",
 	"filetype": "bin",
 	"items": [
 	{
 	  "name" : "Integer Value",
+          "category" : "Category 1",
 	  "intArgs" : [ 2, 2 ], 
 	  "strArgs" : [ "DEAD", "BEEF" ],
 	  "widget" : {
