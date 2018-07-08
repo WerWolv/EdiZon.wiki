@@ -13,6 +13,7 @@ The content of the file is written in the JSON standard. A typical example looks
 {
 	"saveFilePaths" : [ "/" ],
 	"files" : "filename\\.sav",
+        "category" : "Category 1",
 	"filetype": "bin",
 	"items": [
 	{
@@ -54,6 +55,7 @@ The content of the file is written in the JSON standard. A typical example looks
 
 - `saveFilePaths`: The folder paths in which the save files are located. Multiple locations may be set. For example if there are saves inside `save:/1/` and inside `save:/2/`, use `[ "/1/", "/2/" ]`. Use '/' to target the root dir. 
 - `files`: Specifies which files should get displayed in the list. This value consist of a RegEx, which targets all valid names for the save files.
+- `category`: This string specifies in which category the widget will get sorted. This can be any alphanumeric string.
 - `filetype`: Specifies which Editor-Script file gets used to do the parsing. If `bin.lua` should get used, enter `bin`.
 - `items`: Inside this array, every new element will become a new widget inside the editor.
   - `name`: The name of the widget. This is the text which will be displayed next to the value on the widget.
