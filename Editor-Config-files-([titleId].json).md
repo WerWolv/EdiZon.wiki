@@ -28,6 +28,7 @@ The content of the file is written in the JSON standard. A typical example looks
 	},
 	{
 	  "name" : "Boolean Value",
+          "category" : "Category 1",
 	  "intArgs" : [ 2, 2 ], 
 	  "strArgs" : [ "CAFE", "BABE" ],
 	  "widget" : {
@@ -38,6 +39,7 @@ The content of the file is written in the JSON standard. A typical example looks
 	},
 	{
 	  "name" : "List Value",
+          "category" : "Category 1",
 	  "intArgs" : [ 2, 2 ], 
 	  "strArgs" : [ "DEAD", "C0DE" ],
 	  "widget" : {
