@@ -56,7 +56,7 @@ This Editor Script file can be used by specifying `filetype` as `json` in your E
 Following arguments can be passed to the Editor script by using `intArgs` and `strArgs`:
 
 * `intArgs`
-   * Value 1: Int arguments are unused in this Editor Script, so the value needs to be set to 0.
+   * Value 1: This specifies if booleans or integers should get used by the script. If this is 1, the script will use true & false instead of 1 and 0. If it's 0, it will use normal integers.
 * `strArgs`
    * Values: As many values as needed can be specified here. These tags specify the path to the value which gets read/modified. See the next chapter for more information.
 
