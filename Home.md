@@ -10,7 +10,7 @@ Here's a small Q&A about this project:
 **Q** - How can I run this program?  
 **A** - Go in the releases to download the newest version and extract the zip in your SD card's root. Then, launch the HBL and select EdiZon.
 
-**Q** - FEATURE XYZ DOESN'T WORK ON MY SWITCH WITH SX OS! PLZ FIX!
+**Q** - FEATURE XYZ DOESN'T WORK ON MY SWITCH WITH SX OS! PLZ FIX!  
 **A** - No. We're not going to fix any issues related to SX OS. There are multiple reasons for this: First, SX OS is bad. If you want to pirate games, go ahead and use it but don't expect EdiZon or ANY other homebrew app to work on it. SX OS uses a lot of code from Atmosphere and other Open Source projects but the way they use it breaks a lot of homebrew apps. Secondly, neither of us do have SX OS or are willing to get it so we can't test it on there anyways. 
 TLDR; SX OS -> Shit -> We don't care about it. 
 
