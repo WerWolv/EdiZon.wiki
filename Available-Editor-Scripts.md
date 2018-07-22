@@ -72,12 +72,11 @@ A typical Json save file looks as follows:
        }
    },
    "worldData" : {
-      "door1_open" : true,
-      "door2_open" : false
+      "door_open : [ true, false ]
    }
 }
 ```
 
-In this example the coins should get modified. To achieve this, the parser needs to go into playerData, then collectibles and then read/modify the coins value. This path is the the values in `strArgs`. Here, `strArgs` needs to be set to 
+In this example the the second door should get opened. To achieve this, the parser needs to go into worldData, then door_open and then read/modify the second value in the array. This path is used as values in `strArgs`. To access an array by an index, prepend the number with a backslash. Here, `strArgs` needs to be set to 
 
-`"strArgs" : [ "playerData", "collectibles", "coins" ]`.
+`"strArgs" : [ "worldData", "door_open ", "\\1" ]`.
