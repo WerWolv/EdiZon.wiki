@@ -70,6 +70,7 @@ All functions provided by EdiZon are inside the `edizon` module, thus be accesse
 
 ### Getting values from EdiZon
 * ```getSaveFileBuffer()```: Returns a table _**STARTING AT 1!!!**_ filled with the byte values of this games save file. If the save file wasn't binary but a string based format, the values will be stored ASCII encoded inside the table.
+* ```getSaveFileString()```: Returns a string representation of the save file. This only supports ASCII characters for now. UFT-8, UTF-16 and UTF-32 will be added in the next version.
 * ```getIntArgs()```: Gets a table filled with the integer values specified inside the `intArgs` tag of the current widget. This may be used to set the address and value size but the implementation is based on the current requirements and so can be used for every integer value possibly needed.
 * ```getStrArgs()```: Gets a table filled with the string values specified inside the `strArgs` tag of the current widget. This may be used to set the address of the value in hexadecimal but the implementation is based on the current requirements and so can be used for every string value possibly needed.
 
