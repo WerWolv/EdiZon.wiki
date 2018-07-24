@@ -11,9 +11,10 @@ The content of the file is written in the JSON standard. A typical example looks
 
 ```json
 {
-	"saveFilePaths" : [ "/" ],
+	"saveFilePaths" : [ "" ],
 	"files" : "filename\\.sav",
 	"filetype": "bin",
+        "titleVersion": "1.2.3",
 	"items": [
 	{
 	  "name" : "Integer Value",
@@ -23,7 +24,8 @@ The content of the file is written in the JSON standard. A typical example looks
 	  "widget" : {
 		"type" : "int",
 		"minValue" : 0,
-		"maxValue" : 9999
+		"maxValue" : 9999,
+                "stepSize" : 100
 	  }
 	},
 	{
@@ -55,9 +57,10 @@ The content of the file is written in the JSON standard. A typical example looks
 ***
 ### Tag List
 
-- `saveFilePaths`: The folder paths in which the save files are located. Multiple locations may be set. For example if there are saves inside `save:/1/` and inside `save:/2/`, use `[ "/1/", "/2/" ]`. Use '/' to target the root dir. 
+- `saveFilePaths`: The folder paths in which the save files are located. For this, a RegEx will be used. For example if there are saves inside `save:/1/` and inside `save:/2/`, use `[ "\\d" ]`. Use "" to target the root directory. 
 - `files`: Specifies which files should get displayed in the list. This value consist of a RegEx, which targets all valid names for the save files.
 - `filetype`: Specifies which Editor-Script file gets used to do the parsing. If `bin.lua` should get used, enter `bin`.
+- `titleVersion`: Optional! If this is specified, a warning will be displayed to the user if the version for which this config was made isn't the same as the version of the game that is installed right now.
 - `items`: Inside this array, every new element will become a new widget inside the editor.
   - `name`: The name of the widget. This is the text which will be displayed next to the value on the widget.
   - `category`: This string specifies in which category the widget will get sorted. This can be any alphanumeric string.
@@ -65,6 +68,7 @@ The content of the file is written in the JSON standard. A typical example looks
   - `strArgs`: String arguments that get sent 1:1 to the Editor-Script when executed. They depend on the Editor-Script implementation. Check out the Editor-Script file Wiki page for more information.
   - `widget`: These are the widget settings.
     - `type`: Configures the type of widget that gets used. Currently there are `int`, `bool` and `list` which generate a numeric up-down scroller, a switch and a list selection. 
+    - `stepSize`: Optional! Specific for integer types. This sets the speed with which the value fast increments. If this value doesn't get specified, the formula `floor((maxValue - minValue) / 500.0F)` will be used
     - `minValue`: Specific for integer types. This is the minimum value the allowed to be set before it wraps around.
     - `maxValue`: Specific for integer types. This is the maximum value the allowed to be set before it wraps around.
     - `onValue`: Specific for boolean types. This is the value that will be set if the switch is set to ON. This may be an int or a string.
