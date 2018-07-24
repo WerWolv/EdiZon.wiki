@@ -3,6 +3,7 @@ This is the documentation for all available Editor Scripts. Please note, not all
 ## Currently supported save file types
 * [Binary](#binary) by @WerWolv98
 * [Json](#json) by @WerWolv98
+* [Binary search](#binary-search) by @shahmirn and @SleepyPrince
 
 <a id="binary"></a>
 # Binary
@@ -39,7 +40,7 @@ An indirect address is basically an address to an address to a value. For follow
 <a id="json"></a>
 # Json
 
-Used for parsing binary files with no specific format by using addresses.
+Used for parsing json save files.
 
 ### Example usage
 ```json
