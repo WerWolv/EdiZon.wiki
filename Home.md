@@ -33,4 +33,4 @@ Thanks for reading! If you have any question you want to see here, send us a mes
 
 ## Note for developers
 
-If you don't want to connect your switch to a WiFi network to use nxlink for debugging, create a file called `/EdiZon/EdiZon.log`. STDOUT and STDERR will now be redirected to that file. (Implemented in commit [b29e852](https://github.com/thomasnet-mc/EdiZon/commit/b29e8528863c3ab2f8b7781552e47cb46b9540b0))
+If you don't want to connect your switch to a WiFi network to use nxlink for debugging, create a file called `/EdiZon/EdiZon.log`. STDOUT and STDERR will now be redirected to that file.
