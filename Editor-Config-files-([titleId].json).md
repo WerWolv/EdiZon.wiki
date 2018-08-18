@@ -14,8 +14,8 @@ The content of the file is written in the JSON standard. A typical example looks
    "1.0.0" : {
 	"saveFilePaths" : [ "path", "\\d+", "[a-zA-Z0-9]+_\\d+" ],
 	"files" : "filename\\.sav",
+        "encoding": "ascii",
 	"filetype": "bin",
-        "titleVersion": "1.2.3",
 	"items": [
 	{
 	  "name" : "Integer Value",
@@ -69,6 +69,7 @@ The first key which encloses all other keys specifies the version of the game ne
 
 - `saveFilePaths`: The folder paths in which the save files are located. For this, a RegEx will be used. For example if there are saves inside `save:/1/` and inside `save:/2/`, use `[ "\\d" ]`. Use "" to target the root directory. Make sure to separate the file path into its different sub-folders. Like `/path/to/save/` becomes `["path", "to", "save" ]`.
 - `files`: Specifies which files should get displayed in the list. This value consist of a RegEx, which targets all valid names for the save files.
+- `encoding`: Optional! Used to specify the encoding of the save file if it's a plain text file. Supported are `ascii`, `utf-8`, `utf-16le` and `utf-16be`
 - `filetype`: Specifies which Editor-Script file gets used to do the parsing. If `bin.lua` should get used, enter `bin`.
 - `items`: Inside this array, every new element will become a new widget inside the editor.
   - `name`: The name of the widget. This is the text which will be displayed next to the value on the widget.
