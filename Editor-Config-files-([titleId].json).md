@@ -11,6 +11,7 @@ The content of the file is written in the JSON standard. A typical example looks
 
 ```json
 {
+   "1.0.0" : {
 	"saveFilePaths" : [ "path", "\\d+", "[a-zA-Z0-9]+_\\d+" ],
 	"files" : "filename\\.sav",
 	"filetype": "bin",
@@ -25,7 +26,10 @@ The content of the file is written in the JSON standard. A typical example looks
 		"type" : "int",
 		"minValue" : 0,
 		"maxValue" : 9999,
-                "stepSize" : 100
+                "stepSize" : 100,
+                "preEquation" : "(5 * value) + 1",
+                "postEquation" : "10 * value",
+                "postEquationInverse" : "value / 10"
 	  }
 	},
 	{
@@ -51,16 +55,21 @@ The content of the file is written in the JSON standard. A typical example looks
 	  }
 	}
 	]
+    },
+    "1.1.0 1.2.0 1.3.0" : {
+        
+    }
 }
 ```
 
 ***
 ### Tag List
 
+The first key which encloses all other keys specifies the version of the game needed to use this config. If the version doesn't match, an error will be displayed in the editor and editing will be disabled. The name of the key simply has to be the version of the game for which the values works. Multiple versions can be specified by entering all of them in the same key and separating them by a space. If the values work for all versions, the word `all` can be used as key.
+
 - `saveFilePaths`: The folder paths in which the save files are located. For this, a RegEx will be used. For example if there are saves inside `save:/1/` and inside `save:/2/`, use `[ "\\d" ]`. Use "" to target the root directory. Make sure to separate the file path into its different sub-folders. Like `/path/to/save/` becomes `["path", "to", "save" ]`.
 - `files`: Specifies which files should get displayed in the list. This value consist of a RegEx, which targets all valid names for the save files.
 - `filetype`: Specifies which Editor-Script file gets used to do the parsing. If `bin.lua` should get used, enter `bin`.
-- `titleVersion`: Optional! If this is specified, a warning will be displayed to the user if the version for which this config was made isn't the same as the version of the game that is installed right now.
 - `items`: Inside this array, every new element will become a new widget inside the editor.
   - `name`: The name of the widget. This is the text which will be displayed next to the value on the widget.
   - `category`: This string specifies in which category the widget will get sorted. This can be any alphanumeric string.
@@ -75,3 +84,30 @@ The content of the file is written in the JSON standard. A typical example looks
     - `offValue`: Specific for boolean types. This is the value that will be set if the switch is set to OFF. This may be an int or a string.
     - `listItemNames`: Specific for list types. List of names that get shown in the editor drop down list.
     - `listItemValues`: Specific for list types. List of values that get written to the save file when a value inside the drop down list is selected. In the above example, if `List Entry 1` gets selected, 123 will be written. These values may be ints or strings. Only one data type can be used at once.
+    - `preEquation`: Optional! A mathematical equation that will get evaluated before the value read from the config gets displayed inside the editor and modifies the displayed amount. The keyword `value` stands for the value before the calculation. Please see **Config Equations** for more informations.
+    - `postEquation`: Optional! A mathematical equation that will get evaluated when a value gets edited. It will only affect the value stored in the save file, not the one displayed in the editor. The keyword `value` stands for the value before the calculation. Please see **Config Equations** for more informations.
+    - `postEquationInverse`: Optional! If postEquation is used, this is necessary for a working config. The inverse function of postEquation has to be entered here. The keyword `value` stands for the value before the calculation. Please see **Config Equations** for more informations.
+
+
+### Config file redirection
+
+If a game uses different titleIDs for different regions but the save files itself are identical, it is possible to redirect a config file to another.
+
+```json
+{
+     "useInstead" : "0100509005AF2000.json"
+}
+```
+
+EdiZon will ignore all values in this config and will instead load the values from the file specified under the `useInstead` tag.
+
+### Config equations
+
+Given are following values:
+
+- **Value stored inside save file** : 500
+- **preEquation** : `(5 * value) + 1`
+- **postEquation** : `10 * value`
+- **postEquationInverse** : `value / 10`
+
+First the `postEquationInverse` gets evaluated. This will reverse the calculation done by `postEquation` and results in `500 / 10 = 50`. Now the `preEquation` gets evaluated which results in `(5 * 50) + 1 = 251`. The editor will display 251 now instead of 50. Now the value displayed in the editor gets changed to 301. This means the original value got changed from 50 to 60. This will result in the `postEquation` being evaluated which results in `10 * 60 = 600`. The value 600 will get written in the save file now.
