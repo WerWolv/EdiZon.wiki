@@ -85,9 +85,9 @@ The first key which encloses all other keys specifies the version of the game ne
     - `offValue`: Specific for boolean types. This is the value that will be set if the switch is set to OFF. This may be an int or a string.
     - `listItemNames`: Specific for list types. List of names that get shown in the editor drop down list.
     - `listItemValues`: Specific for list types. List of values that get written to the save file when a value inside the drop down list is selected. In the above example, if `List Entry 1` gets selected, 123 will be written. These values may be ints or strings. Only one data type can be used at once.
-    - `preEquation`: Optional! A mathematical equation that will get evaluated before the value read from the config gets displayed inside the editor and modifies the displayed amount. The keyword `value` stands for the value before the calculation. Please see **Config Equations** for more informations.
-    - `postEquation`: Optional! A mathematical equation that will get evaluated when a value gets edited. It will only affect the value stored in the save file, not the one displayed in the editor. The keyword `value` stands for the value before the calculation. Please see **Config Equations** for more informations.
-    - `postEquationInverse`: Optional! If postEquation is used, this is necessary for a working config. The inverse function of postEquation has to be entered here. The keyword `value` stands for the value before the calculation. Please see **Config Equations** for more informations.
+    - `preEquation`: Optional! A mathematical equation that will get evaluated before the value read from the config gets displayed inside the editor and modifies the displayed amount. The keyword `value` stands for the value before the calculation. Please see **Config Equations** for more information.
+    - `postEquation`: Optional! A mathematical equation that will get evaluated when a value gets edited. It will only affect the value stored in the save file, not the one displayed in the editor. The keyword `value` stands for the value before the calculation. Please see **Config Equations** for more information.
+    - `postEquationInverse`: Optional! If postEquation is used, this is necessary for a working config. The inverse function of postEquation has to be entered here. The keyword `value` stands for the value before the calculation. Please see **Config Equations** for more information.
 
 
 ### Config file redirection
@@ -111,4 +111,4 @@ Given are following values:
 - **postEquation** : `10 * value`
 - **postEquationInverse** : `value / 10`
 
-First the `postEquationInverse` gets evaluated. This will reverse the calculation done by `postEquation` and results in `500 / 10 = 50`. Now the `preEquation` gets evaluated which results in `(5 * 50) + 1 = 251`. The editor will display 251 now instead of 50. Now the value displayed in the editor gets changed to 301. This means the original value got changed from 50 to 60. This will result in the `postEquation` being evaluated which results in `10 * 60 = 600`. The value 600 will get written in the save file now.
+First the `postEquationInverse` gets evaluated. This will reverse the calculation done by `postEquation` and results in `500 / 10 = 50`. Now the `preEquation` gets evaluated which results in `(5 * 50) + 1 = 251`. The editor will display 251 now instead of 50. The user now modifies the value to what the editor displays as 301. This results in the old value before preEquation was applied (50) being modified to 60 for example. Now `postEquation` gets evaluated which's result is `10 * 60 = 600`. The value 600 will get written in the save file now.
