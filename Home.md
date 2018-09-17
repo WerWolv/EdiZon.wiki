@@ -11,20 +11,20 @@ Here's a small Q&A about this project:
 **A** - Go in the releases to download the newest version and extract the zip in your SD card's root. Then, launch the HBL and select EdiZon.
 
 **Q** - FEATURE XYZ DOESN'T WORK ON MY SWITCH WITH SX OS! PLZ FIX!  
-**A** - No. We're not going to fix any issues related to SX OS. There are multiple reasons for this: First, SX OS is bad. If you want to pirate games, go ahead and use it but don't expect EdiZon or ANY other homebrew app to work on it. SX OS uses a lot of code from Atmosphere and other Open Source projects but the way they use it breaks a lot of homebrew apps. Secondly, neither of us do have SX OS or are willing to get it so we can't test it on there anyways. 
-TLDR; SX OS -> Shit -> We don't care about it. 
+**A** - No. We're not going to fix any issues related to SX OS. There are multiple reasons for this: First, SX OS is bad. If you want to pirate games, go ahead and use it but don't expect EdiZon or ANY other homebrew app to work on it. SX OS uses a lot of code from Atmosphere and other Open Source projects but the way they use it breaks a lot of homebrew apps. Secondly, neither do I have SX OS nor am I willing to get it so we can't test it on there anyways. 
+TLDR; SX OS -> Shit -> I don't care about it. 
 
 **Q** - I'm a dev, how can I compile it?  
-**A** - Make. Some additional o is available in its file. Also, no support is provided for non-release builds but if you find a bug, open up an issue here.
+**A** - Check out the README of this repository. Dependencies are libnx, libcurl, zlib and freetype2.
 
 **Q** - Where can I submit my configs/scripts for games?  
-**A** - Send a PR in [WerWolv98/EdiZon_ConfigAndScripts](https://github.com/WerWolv98/EdiZon_ConfigsAndScripts)!
+**A** - Send a PR in [WerWolv98/EdiZon_ConfigAndScripts](https://github.com/WerWolv98/EdiZon_ConfigsAndScripts) or post them on our [Discord](https://discord.gg/qyA38T8)!
 
 **Q** - Where does the name EdiZon come from?  
-**A** - I (Thomas) found it, it's just "Editor for Horizon", but WerWolv found that it sounded like Edison so we decided to keep it.
+**A** - It's short for "**Edi**tor for Hori**zon**". Also since EdiZon sounds like Thomas Edison, the icon is an Edison light bulb.
 
 **Q** - Why can't I edit <_game name_> yet?  
-**A** - Your game doesn't have a config or a script yet because the format it uses for its save files is unknown or that the values it uses are unknown.
+**A** - Your game doesn't have a config or a script yet because the format it uses for its save files is unknown or that the values it uses are unknown. Feel free to start working on a config/script on your own!
 
 **Q** - Can I add it in <_my SD files package/app store_>?  
 **A** - Legally, you can, it's under the MIT license, but it's always nice to ask one of us. You'll find us on the ReSwitched Discord server.
@@ -33,4 +33,4 @@ Thanks for reading! If you have any question you want to see here, send us a mes
 
 ## Note for developers
 
-If you don't want to connect your switch to a WiFi network to use nxlink for debugging, create a file called `/EdiZon/EdiZon.log`. STDOUT and STDERR will now be redirected to that file.
+If you need to get some debug output from EdiZon but you don't want to connect your switch to a WiFi network and use nxlink, create a file called `/EdiZon/EdiZon.log` on your SD card. STDOUT and STDERR will now be redirected to that file.
