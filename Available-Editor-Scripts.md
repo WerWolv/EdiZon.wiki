@@ -77,6 +77,6 @@ A typical Json save file looks as follows:
 }
 ```
 
-In this example the the second door should get opened. To achieve this, the parser needs to go into worldData, then door_open and then read/modify the second value in the array. This path is used as values in `strArgs`. To access an array by an index, prepend the number with a backslash. Here, `strArgs` needs to be set to 
+In this example the second door should get opened. To achieve this, the parser needs to go into worldData, then door_open and then read/modify the second value in the array. This path is used as values in `strArgs`. To access an array by an index, prepend the number with a backslash. Here, `strArgs` needs to be set to 
 
 `"strArgs" : [ "worldData", "door_open ", "\\1" ]`.
