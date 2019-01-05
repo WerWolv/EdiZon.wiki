@@ -75,6 +75,16 @@ All functions provided by EdiZon are inside the `edizon` module, thus be accesse
 * ```getStrArgs()```: Gets a table filled with the string values specified inside the `strArgs` tag of the current widget. This may be used to set the address of the value in hexadecimal but the implementation is based on the current requirements and so can be used for every string value possibly needed.
 
 ### Returning values to EdiZon
-* ```getValueFromSaveFile()```: This function will be called from EdiZon when a value is requested from the editor. It takes in no parameters and returns either a string or an integer. This function might run multiple times per frame.
+* ```getValueFromSaveFile()```: This function will be called from EdiZon when a value is requested from the editor. It takes in no parameters and returns an integer. This function might run multiple times per frame.
+* ```getStringFromSaveFile()```: This function will be called from EdiZon when a string value is requested from the editor. It takes in no parameters and returns either a string. This function might run multiple times per frame.
 * ```setValueInSaveFile(value)```: This function will be called from EdiZon when the user changed a value in one of the widgets. The value parameter will be set to the new value that was set in the editor. This function might run multiple times per second when the user is interacting with the editor.
+* ```setStringInSaveFile(string)```: This function will be called from EdiZon when the user changed a string in one of the widgets. The value parameter will be set to the new string that was set in the editor. This function might run multiple times per second when the user is interacting with the editor.
 * ```getModifiedSaveFile()```: This function will be called from EdiZon once the user issued the store operation. It has to return the entire modified save file buffer in the same format as it was received using ```getSaveFileBuffer()```. These values will be directly written to the save file after the user has confirmed their action.
+
+
+### Dummy values
+Besides the above named functions, there also exist ```getDummyValue()```, ```setDummyValue(value)```, ```getDummyString()``` and ```setDummyString(string)``` which get called by EdiZon when the user changes the value in a widget that was marked as `dummy` in the config file. intArgs and strArgs still get set accordingly to the config file and can be used to pass in parameters to differentiate between multiple dummy widgets.
+
+Usage examples for this would be:
+- A game that stores multiple save states in the same file (Darksouls)
+- A game which's save file format changes depending on how far the game has progressed (Mario + Rabbids)
