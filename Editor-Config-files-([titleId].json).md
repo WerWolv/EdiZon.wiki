@@ -12,53 +12,75 @@ The content of the file is written in the JSON standard. A typical example looks
 ```json
 {
    "beta" : true,
-   "1.0.0" : {
-	"saveFilePaths" : [ "path", "\\d+", "[a-zA-Z0-9]+_\\d+" ],
-	"files" : "filename\\.sav",
-        "encoding": "ascii",
-	"filetype": "bin",
-	"items": [
-	{
-	  "name" : "Integer Value",
-          "category" : "Category 1",
-	  "intArgs" : [ 2, 2 ], 
-	  "strArgs" : [ "DEAD", "BEEF" ],
-	  "widget" : {
-		"type" : "int",
-		"minValue" : 0,
-		"maxValue" : 9999,
-                "stepSize" : 100,
-                "readEquation" : "10 * value",
-                "writeEquation" : "value / 10"
+   "1.0.0" : [
+        {
+	  "saveFilePaths" : [ "path", "\\d+", "[a-zA-Z0-9]+_\\d+" ],
+	  "files" : "filename\\.sav",
+          "encoding": "ascii",
+	  "filetype": "bin",
+	  "items": [
+	  {
+	    "name" : "Integer Value",
+            "category" : "Category 1",
+	    "intArgs" : [ 2, 2 ], 
+	    "strArgs" : [ "DEAD", "BEEF" ],
+	    "widget" : {
+		  "type" : "int",
+	  	  "minValue" : 0,
+	 	  "maxValue" : 9999,
+                  "stepSize" : 100,
+                  "readEquation" : "10 * value",
+                  "writeEquation" : "value / 10"
+	    }
+	  },
+	  {
+	    "name" : "Boolean Value",
+            "category" : "Category 1",
+	    "intArgs" : [ 2, 2 ], 
+	    "strArgs" : [ "CAFE", "BABE" ],
+	    "widget" : {
+		  "type" : "bool",
+		  "onValue" : 0,
+		  "offValue" : 1
+	    }
+	  },
+	  {
+	    "name" : "List Value",
+            "category" : "Category 1",
+	    "intArgs" : [ 2, 2 ], 
+	    "strArgs" : [ "DEAD", "C0DE" ],
+	    "widget" : {
+		  "type" : "list",
+		  "listItemNames" : [ "List Entry 1", "List Entry 2", "List Entry 3" ],
+		  "listItemValues" : [ 123, 456, 789 ]
+	    }
 	  }
-	},
-	{
-	  "name" : "Boolean Value",
-          "category" : "Category 1",
-	  "intArgs" : [ 2, 2 ], 
-	  "strArgs" : [ "CAFE", "BABE" ],
-	  "widget" : {
-		"type" : "bool",
-		"onValue" : 0,
-		"offValue" : 1
-	  }
-	},
-	{
-	  "name" : "List Value",
-          "category" : "Category 1",
-	  "intArgs" : [ 2, 2 ], 
-	  "strArgs" : [ "DEAD", "C0DE" ],
-	  "widget" : {
-		"type" : "list",
-		"listItemNames" : [ "List Entry 1", "List Entry 2", "List Entry 3" ],
-		"listItemValues" : [ 123, 456, 789 ]
-	  }
-	}
 	]
     },
-    "1.1.0 1.2.0 1.3.0" : {
-        
+    {
+       "saveFilePaths" : [ "path2", "\\d+", "[a-zA-Z0-9]+_\\d+" ],
+	      "files" : "different_filename\\.sav",
+              "encoding": "ascii",
+	      "filetype": "bin",
+	      "items": [
+                    "name" : "Dummy Boolean Value",
+                    "category" : "Category 1",
+                    "dummy": true
+	            "intArgs" : [ 123, 456 ], 
+	            "strArgs" : [ "ABC", "DEF" ],
+	            "widget" : {
+		         "type" : "bool",
+		         "onValue" : 0,
+		         "offValue" : 1
+	            }
+               ]
     }
+    ],
+    "1.1.0 1.2.0 1.3.0" : [
+        {
+        
+        }
+    ]
 }
 ```
 
@@ -67,6 +89,8 @@ The content of the file is written in the JSON standard. A typical example looks
 
 The first key which encloses all other keys specifies the version of the game needed to use this config. If the version doesn't match, an error will be displayed in the editor and editing will be disabled. The name of the key simply has to be the version of the game for which the values works. Multiple versions can be specified by entering all of them in the same key and separating them by a space. If the values work for all versions, the word `all` can be used as key. On the same level there's also the `beta` key which can be set to either true or false. Script developers must set this to true so it shows up as Beta config in EdiZon. This will be set to false once the config has been available for some time without any issues.
 
+The value of the version keys is an array containing a json-object with the following key-value pairs. This array can contain multiple of these objects to allow for different configs that get applied to a different file inside the file system of the same game.
+
 - `saveFilePaths`: The folder paths in which the save files are located. For this, a RegEx will be used. For example if there are saves inside `save:/1/` and inside `save:/2/`, use `[ "\\d" ]`. Use "" to target the root directory. Make sure to separate the file path into its different sub-folders. Like `/path/to/save/` becomes `["path", "to", "save" ]`.
 - `files`: Specifies which files should get displayed in the list. This value consist of a RegEx, which targets all valid names for the save files.
 - `encoding`: Optional! Used to specify the encoding of the save file if it's a plain text file. Supported are `ascii`, `utf-8`, `utf-16le` and `utf-16be`
@@ -74,6 +98,7 @@ The first key which encloses all other keys specifies the version of the game ne
 - `items`: Inside this array, every new element will become a new widget inside the editor.
   - `name`: The name of the widget. This is the text which will be displayed next to the value on the widget.
   - `category`: This string specifies in which category the widget will get sorted. This can be any alphanumeric string.
+  - `dummy`: If this value is set to true, the widget becomes a dummy widget. This can be used to talk to the lua script to make adjustments and change it's settings while edizon is running. The save file won't be modified by changing these options by default. Read more about this in the dummy section of the script files.
   - `intArgs`: Integer arguments that get sent 1:1 to the Editor-Script when executed. They depend on the Editor-Script implementation. Check out the Editor-Script file Wiki page for more information.
   - `strArgs`: String arguments that get sent 1:1 to the Editor-Script when executed. They depend on the Editor-Script implementation. Check out the Editor-Script file Wiki page for more information.
   - `widget`: These are the widget settings.
