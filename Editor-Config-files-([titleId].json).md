@@ -66,7 +66,7 @@ The content of the file is written in the JSON standard. A typical example looks
           {
                 "name" : "Dummy Boolean Value",
                 "category" : "Category 1",
-                "dummy": true
+                "dummy": true,
 	        "intArgs" : [ 123, 456 ], 
 	        "strArgs" : [ "ABC", "DEF" ],
 	        "widget" : {
