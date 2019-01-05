@@ -58,22 +58,24 @@ The content of the file is written in the JSON standard. A typical example looks
 	]
     },
     {
-       "saveFilePaths" : [ "path2", "\\d+", "[a-zA-Z0-9]+_\\d+" ],
-	      "files" : "different_filename\\.sav",
-              "encoding": "ascii",
-	      "filetype": "bin",
-	      "items": [
-                    "name" : "Dummy Boolean Value",
-                    "category" : "Category 1",
-                    "dummy": true
-	            "intArgs" : [ 123, 456 ], 
-	            "strArgs" : [ "ABC", "DEF" ],
-	            "widget" : {
-		         "type" : "bool",
-		         "onValue" : 0,
-		         "offValue" : 1
-	            }
-               ]
+          "saveFilePaths" : [ "path2", "\\d+", "[a-zA-Z0-9]+_\\d+" ],
+	  "files" : "different_filename\\.sav",
+          "encoding": "ascii",
+	  "filetype": "bin",
+	  "items": [
+          {
+                "name" : "Dummy Boolean Value",
+                "category" : "Category 1",
+                "dummy": true
+	        "intArgs" : [ 123, 456 ], 
+	        "strArgs" : [ "ABC", "DEF" ],
+	        "widget" : {
+		     "type" : "bool",
+		     "onValue" : 0,
+		     "offValue" : 1
+	        }
+            }
+       ]
     }
     ],
     "1.1.0 1.2.0 1.3.0" : [
