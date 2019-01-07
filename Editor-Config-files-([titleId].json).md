@@ -20,6 +20,16 @@ The content of the file is written in the JSON standard. A typical example looks
 	  "filetype": "bin",
 	  "items": [
 	  {
+	    "name" : "Comment",
+            "category" : "Category 1",
+	    "intArgs" : [ ], 
+	    "strArgs" : [ ],
+	    "widget" : {
+		  "type" : "comment",
+	  	  "comment": "This is a very long comment text. \n It explains a lot"
+	    }
+	  },
+	  {
 	    "name" : "Integer Value",
             "category" : "Category 1",
 	    "intArgs" : [ 2, 2 ], 
@@ -104,19 +114,19 @@ The value of the version keys is an array containing a json-object with the foll
   - `intArgs`: Integer arguments that get sent 1:1 to the Editor-Script when executed. They depend on the Editor-Script implementation. Check out the Editor-Script file Wiki page for more information.
   - `strArgs`: String arguments that get sent 1:1 to the Editor-Script when executed. They depend on the Editor-Script implementation. Check out the Editor-Script file Wiki page for more information.
   - `widget`: These are the widget settings.
-    - `type`: Configures the type of widget that gets used. Currently there are `int`, `bool`, `list` and `string` which generate a numeric up-down scroller, a switch, a list selection and a text input field. 
+    - `type`: Configures the type of widget that gets used. Currently there are `int`, `bool`, `list`, `string` and `comment` which generate a numeric up-down scroller, a switch, a list selection, a text input field or a comment text. 
     - `stepSize`: Optional! Specific for integer types. This defines how big the steps are when changing a value. Multipliers will be applied to this as well. If unset, 1 will be used.
     - `minValue`: Specific for integer types. This is the minimum value the allowed to be set before it wraps around.
     - `maxValue`: Specific for integer types. This is the maximum value the allowed to be set before it wraps around.
+    - `readEquation`: Optional! A mathematical equation that will get evaluated directly after a value gets read from the save file. The keyword `value` stands for the value before the calculation.
+    - `writeEquation`: Optional! If readEquation is used, this is necessary for a working config. It gets applied directly before a value is written to the save file. The keyword `value` stands for the value before the calculation.    
     - `onValue`: Specific for boolean types. This is the value that will be set if the switch is set to ON. This may be an int or a string.
     - `offValue`: Specific for boolean types. This is the value that will be set if the switch is set to OFF. This may be an int or a string.
     - `listItemNames`: Specific for list types. List of names that get shown in the editor drop down list.
     - `listItemValues`: Specific for list types. List of values that get written to the save file when a value inside the drop down list is selected. In the above example, if `List Entry 1` gets selected, 123 will be written. These values may be ints or strings. Only one data type can be used at once.
     - `minLength`: Specific for string types. This is the minimum length of the string that has to be input to be accepted.
     - `maxLength`: Specific for string types. This is the maximum length of the string that has to be input to be accepted.
-    - `readEquation`: Optional! A mathematical equation that will get evaluated directly after a value gets read from the save file. The keyword `value` stands for the value before the calculation.
-    - `writeEquation`: Optional! If readEquation is used, this is necessary for a working config. It gets applied directly before a value is written to the save file. The keyword `value` stands for the value before the calculation.
-
+    - `comment`: Specific for comment types. This text will get displayed in light gray on the comment widget. If the user selects it with A, a popup will appear that displays the entire text.
 
 ### Config file redirection
 
@@ -129,3 +139,4 @@ If a game uses different titleIDs for different regions but the save files itsel
 ```
 
 EdiZon will ignore all values in this config and will instead load the values from the file specified under the `useInstead` key.
+Redirection will stop after 5 redirections and EdiZon will display an error to the user.
