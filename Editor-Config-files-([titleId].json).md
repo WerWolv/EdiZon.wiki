@@ -126,7 +126,7 @@ The value of the version keys is an array containing a json-object with the foll
     - `listItemValues`: Specific for list types. List of values that get written to the save file when a value inside the drop down list is selected. In the above example, if `List Entry 1` gets selected, 123 will be written. These values may be ints or strings. Only one data type can be used at once.
     - `minLength`: Specific for string types. This is the minimum length of the string that has to be input to be accepted.
     - `maxLength`: Specific for string types. This is the maximum length of the string that has to be input to be accepted.
-    - `comment`: Specific for comment types. This text will get displayed in light gray on the comment widget. If the user selects it with A, a popup will appear that displays the entire text.
+    - `comment`: Specific for comment types. This text will get displayed in light gray on the comment widget. If the user selects it with A, a popup will appear that displays the entire text. You need to manually add \n for a new line.
 
 ### Config file redirection
 
