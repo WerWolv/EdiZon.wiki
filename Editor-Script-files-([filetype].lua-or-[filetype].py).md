@@ -6,7 +6,7 @@ Editor-Script files are used to parse and edit save files and returning these va
 
 ## Content
 
-The content of the file is written in the [Lua](https://www.lua.org/home.html) scripting language. A typical example looks as follows:
+The content of the file is written in [Lua](https://www.lua.org/home.html) or [Python](https://python.org). A typical example looks as follows:
 
 ```lua
 -- bin --
@@ -63,6 +63,8 @@ function getModifiedSaveFile()
 end
 ```
 ***
+
+The same works for python as well. Just import the `edizon` module and use the same functions as in Lua before.
 
 ## Scripting
 
