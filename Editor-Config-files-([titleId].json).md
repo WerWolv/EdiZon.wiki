@@ -11,6 +11,8 @@ The content of the file is written in the JSON standard. A typical example looks
 
 ```json
 {
+   "author" : "WerWolv",
+   "scriptLanguage" : "lua",
    "beta" : true,
    "1.0.0" : [
         {
@@ -99,7 +101,8 @@ The content of the file is written in the JSON standard. A typical example looks
 ***
 ### Key List
 
-The first key which encloses all other keys specifies the version of the game needed to use this config. If the version doesn't match, an error will be displayed in the editor and editing will be disabled. The name of the key simply has to be the version of the game for which the values works. Multiple versions can be specified by entering all of them in the same key and separating them by a space. If the values work for all versions, the word `all` can be used as key. On the same level there's also the `beta` key which can be set to either true or false. Script developers must set this to true so it shows up as Beta config in EdiZon. This will be set to false once the config has been available for some time without any issues.
+The first key which encloses all other keys specifies the version of the game needed to use this config. If the version doesn't match, an error will be displayed in the editor and editing will be disabled. The name of the key simply has to be the version of the game for which the values works. Multiple versions can be specified by entering all of them in the same key and separating them by a space. If the values work for all versions, the word `all` can be used as key. On the same level there's also the `beta` key which can be set to either true or false. Script developers must set this to true so it shows up as Beta config in EdiZon. This will be set to false once the config has been available for some time without any issues. The `author` key is required but purely aesthetic. It's used to credit the author of the config in the editor.
+The last key on the top level is the `scriptLanguage` key. It can be set to either `lua` or `py`/`python` and tells EdiZon which script interpreter should be used.
 
 The value of the version keys is an array containing a json-object with the following key-value pairs. This array can contain multiple of these objects to allow for different configs that get applied to a different file inside the file system of the same game.
 
