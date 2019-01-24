@@ -2,7 +2,7 @@
 
 ## Naming
 
-Editor-Script files are used to parse and edit save files and returning these values to EdiZon. These script files are required to be named after the type of files it targets (e.g a script file that processes JSON files has to be named json.lua) in _**lowercase**_ and placed inside `sdmc:/EdiZon/editor/scripts/`! This name will be used to target them inside the Editor-Config files. One script file can be used for multiple Editor-Config files, no need to write a new one for every game even though this is totally possible to add additional functionality, it's not recommended. If any external modules are required, they should get placed inside `sdmc:/EdiZon/editor/scripts/libs/` and accessed with the relative path starting from `sdmc:/EdiZon/editor/scripts/`. Make sure to not put the libraries into any sub-folders!
+Editor-Script files are used to parse and edit save files and returning these values to EdiZon. These script files are required to be named after the type of files it targets (e.g a script file that processes JSON files has to be named json.lua) in _**lowercase**_ and placed inside `sdmc:/EdiZon/editor/scripts/`! This name will be used to target them inside the Editor-Config files. One script file can be used for multiple Editor-Config files, no need to write a new one for every game even though this is totally possible to add additional functionality, it's not recommended. If any external modules are required, they should get placed inside `sdmc:/EdiZon/editor/scripts/libs/` for lua and `sdmc:/EdiZon/editor/scripts/libs/python3.5/`for python.
 
 ## Content
 
