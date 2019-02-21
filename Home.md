@@ -27,7 +27,7 @@ TLDR; SX OS -> Shit -> I don't care about it.
 **A** - Your game doesn't have a config or a script yet because the format it uses for its save files is unknown or that the values it uses are unknown. Feel free to start working on a config/script on your own!
 
 **Q** - Can I add it in <_my SD files package/app store_>?  
-**A** - Legally, you can, it's under the MIT license, but it's always nice to ask one of us. You'll find us on the ReSwitched Discord server.
+**A** - Legally, you can, it's under the GPLv2 license, but it's always nice to ask me. You can contact me on Discord under WerWolv#1337. I'm also often on the ReSwitched, AtlasNX and the EdiZon discord server.
 
 Thanks for reading! If you have any question you want to see here, send us a message or open up an issue.
 
