@@ -14,6 +14,7 @@ The content of the file is written in the JSON standard. A typical example looks
    "author" : "WerWolv",
    "scriptLanguage" : "lua",
    "beta" : true,
+   "startupMessage" : "This message will be displayed \n when opening the editor!",
    "1.0.0" : [
         {
 	  "saveFilePaths" : [ "path", "\\d+", "[a-zA-Z0-9]+_\\d+" ],
@@ -26,6 +27,7 @@ The content of the file is written in the JSON standard. A typical example looks
             "category" : "Category 1",
 	    "intArgs" : [ ], 
 	    "strArgs" : [ ],
+            "tooltip" : "This is a tooltip and it will pop up when hovering over a widget for some time",
 	    "widget" : {
 		  "type" : "comment",
 	  	  "comment": "This is a very long comment text. \n It explains a lot"
@@ -110,9 +112,11 @@ The value of the version keys is an array containing a json-object with the foll
 - `files`: Specifies which files should get displayed in the list. This value consist of a RegEx, which targets all valid names for the save files.
 - `encoding`: Optional! Used to specify the encoding of the save file if it's a plain text file. Supported are `ascii`, `utf-8`, `utf-16le` and `utf-16be`
 - `filetype`: Specifies which Editor-Script file gets used to do the parsing. If `bin.lua` should get used, enter `bin`.
+- `startupMessage` : Optional! A message box containing the text specified here will appear for the user when starting the editor. New lines have to be enforced using `\n`
 - `items`: Inside this array, every new element will become a new widget inside the editor.
   - `name`: The name of the widget. This is the text which will be displayed next to the value on the widget.
   - `category`: This string specifies in which category the widget will get sorted. This can be any alphanumeric string.
+  - `tooltip` : Optional! If present, a tooltip containing the message specified here will be displayed in the editor screen when the user hovers of this widget for a moment.
   - `dummy`: If this value is set to true, the widget becomes a dummy widget. This can be used to talk to the lua script to make adjustments and change it's settings while edizon is running. The save file won't be modified by changing these options by default. Read more about this in the dummy section of the script files.
   - `intArgs`: Integer arguments that get sent 1:1 to the Editor-Script when executed. They depend on the Editor-Script implementation. Check out the Editor-Script file Wiki page for more information.
   - `strArgs`: String arguments that get sent 1:1 to the Editor-Script when executed. They depend on the Editor-Script implementation. Check out the Editor-Script file Wiki page for more information.
