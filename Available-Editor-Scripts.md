@@ -1,8 +1,9 @@
 This is the documentation for all available Editor Scripts. Please note, not all of them are developed by the EdiZon developers (@WerWolv98 and &thomasnet-mc). If you want your own Editor Script do be added to the documentation, please create an issue on the main repository with a link to your documentation and your Editor Script.
 
 ## Currently supported save file types
-* [Binary](#binary) by @WerWolv98
-* [Json](#json) by @WerWolv98
+* [Binary](#binary) by @WerWolv
+* [Json](#json) by @WerWolv
+* [XML](#xml) by @WerWolv
 
 <a id="binary"></a>
 # Binary
@@ -60,7 +61,7 @@ Following arguments can be passed to the Editor script by using `intArgs` and `s
 * `strArgs`
    * Values: As many values as needed can be specified here. These tags specify the path to the value which gets read/modified. See the next chapter for more information.
 
-### Json tags
+### Json keys
 
 A typical Json save file looks as follows:
 ```json
@@ -80,3 +81,28 @@ A typical Json save file looks as follows:
 In this example the second door should get opened. To achieve this, the parser needs to go into worldData, then door_open and then read/modify the second value in the array. This path is used as values in `strArgs`. To access an array by an index, prepend the number with a backslash. Here, `strArgs` needs to be set to 
 
 `"strArgs" : [ "worldData", "door_open ", "\\1" ]`.
+
+<a id="xml"></a>
+# XML
+```json
+"filetype" : "xmls",
+"items" : [
+{
+   "intArgs" : [ 0 ],
+   "strArgs" : [ "hello", "world" ],
+}
+]
+```
+
+The XML script works in exactly the same way as the Json script.
+The first element of `intArgs` specifies if EdiZon should treat that value as a boolean (therefor replace 0 with false and 1 with true).
+`strArgs` contains a list of XML tags that will be used to iterate through the hierarchical structure. If the value to modify is an attribute, the name of the key has to be prefixed with a `@` (at) symbol.
+
+### Example
+```xml
+   <player>
+      <p name="WerWolv" coins=10>9999</p>
+   </player>
+```
+To modify the `coins` value, `strArgs` would have to be `"strArgs" : [ "player", "p", "@name" ]`
+To modify the value of p, `strArgs` would have to be `"strArgs" : [ "player", "p" ]`
